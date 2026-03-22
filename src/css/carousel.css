@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font faces */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../fonts/barlow-v13-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../fonts/barlow-v13-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../fonts/barlow-v13-latin-600.woff2") format("woff2");
+}
+
+@layer base {
+  * {
+    @apply font-barlow antialiased;
+  }
+
+  body {
+    @apply font-barlow antialiased;
+  }
+}
+
+/* Slick carousel track */
+.slick-track {
+  @apply flex gap-5 ml-0;
+}
+
+@media screen and (max-width: 600px) {
+  .slick-track {
+    @apply gap-0 ml-0;
+  }
+}
+
+/* Card styles */
+.carousel-card {
+  @apply text-center h-full flex flex-col;
+}
+
+.carousel-card__image {
+  @apply relative;
+}
+
+.carousel-card__image img {
+  @apply w-full h-full object-cover;
+}
+
+.carousel-card__tag {
+  @apply absolute top-3 left-3 bg-white px-3 py-1 rounded-tag text-xs font-semibold;
+}
+
+.carousel-card__title {
+  @apply text-card-title font-semibold text-card-text flex-grow;
+}
+
+.carousel-card__description {
+  @apply text-card-description text-left font-normal text-card-text mt-2;
+}
+
+.carousel-card__content {
+  @apply p-card flex flex-col gap-card;
+}
+
+.carousel-card__section-title {
+  @apply gap-card;
+}
+
+.carousel-card__meta {
+  @apply flex justify-between items-center;
+}
+
+.price-link {
+  @apply flex items-center gap-2;
+}
+
+.carousel-card__price {
+  @apply font-semibold text-card-title text-card-text;
+}
+
+.carousel-card__unit {
+  @apply text-card-unit text-card-text;
+}
+
+.carousel-card__content a {
+  @apply flex items-center justify-center;
+}
+
+.carousel-card__content a img {
+  @apply w-6 h-6;
+}
+
+/* Carousel card backgrounds */
+.slick-slide:nth-child(5n+1) .carousel-card__content {
+  @apply bg-card-1;
+}
+
+.slick-slide:nth-child(5n+2) .carousel-card__content {
+  @apply bg-card-2;
+}
+
+.slick-slide:nth-child(5n+3) .carousel-card__content {
+  @apply bg-card-3;
+}
+
+.slick-slide:nth-child(5n+4) .carousel-card__content {
+  @apply bg-card-4;
+}
+
+.slick-slide:nth-child(5n+5) .carousel-card__content {
+  @apply bg-card-4;
+}
+
+/* Container */
+.carousel-container {
+  @apply flex overflow-hidden items-center gap-12;
+}
+
+.carousel-container__left {
+  @apply flex-none w-2/5;
+}
+
+.carousel-container__left figure {
+  @apply m-0;
+}
+
+.carousel-container__main-image {
+  @apply w-full h-full object-cover;
+}
+
+.carousel-container__right {
+  @apply flex-none w-3/5 flex flex-col gap-7;
+}
+
+.carousel-section__heading {
+  @apply text-section-heading text-4xl font-bold m-0;
+}
+
+.carousel-section__description {
+  @apply text-section-description text-card-text mt-4;
+}
+
+/* Slick arrows */
+.slick-prev,
+.slick-next {
+  @apply absolute z-50 -top-9 cursor-pointer bg-transparent border-0 p-0 transition-none;
+  font-size: 0;
+}
+
+.slick-prev::before,
+.slick-next::before {
+  display: none !important;
+}
+
+.slick-prev {
+  right: 230px;
+}
+
+.slick-next {
+  right: 180px;
+}
+
+button.slick-next.slick-arrow,
+button.slick-prev.slick-arrow {
+  @apply w-10 h-10;
+}
+
+.carousel .slick-prev {
+  background-image: url("/wp-content/uploads/2026/03/arrow-left.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.carousel .slick-next {
+  background-image: url("/wp-content/uploads/2026/03/arrow-right.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* Utilities */
+.centered {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+/* Slick slider default styles */
+.slick-slider {
+  @apply relative block w-full box-border;
+}
+
+.slick-list {
+  @apply relative block overflow-hidden m-0 p-0 w-full;
+  display: block;
+}
+
+.slick-loading .slick-slide,
+.slick-loading .slick-track {
+  @apply invisible;
+}
+
+.slick-slide {
+  @apply float-left h-full w-full box-border opacity-0 outline-none;
+  outline: none;
+}
+
+[dir="rtl"] .slick-slide {
+  float: right;
+}
+
+.slick-slide img {
+  @apply w-full;
+}
+
+.slick-slide.slick-loading img {
+  @apply invisible;
+}
+
+.slick-slide.dragging img {
+  @apply pointer-events-none;
+}
+
+.slick-initialized .slick-slide {
+  @apply opacity-100;
+}
+
+.slick-loading .slick-slide {
+  @apply invisible;
+}
+
+.slick-vertical .slick-slide {
+  @apply block w-full h-auto;
+}
+
+.slick-arrow.slick-hidden {
+  @apply hidden;
+}

@@ -20,3 +20,59 @@ wp-config.php
 # Elementor/Build Artifacts
 /assets/js/*.map
 /assets/css/*.map
+
+# Additional OS and Editor Files
+*.tmp
+*.temp
+*.bak
+*.backup
+.sublime-project
+.sublime-workspace
+.atom/
+.vscode/settings.json
+.vscode/launch.json
+
+# PHP and WordPress Specific
+*.log
+error_log
+debug.log
+wp-cli.local.yml
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Build Tools and Dependencies
+.cache/
+.parcel-cache/
+.vite/
+postcss.cache.json
+tailwind.cache.js
+*.min.js
+*.min.css
+
+# CSS/JS Source Maps (additional patterns)
+*.css.map
+*.js.map
+/assets/**/*.map
+
+# Composer (if you add PHP dependencies)
+vendor/
+composer.lock
+
+# Testing and Coverage
+coverage/
+.nyc_output/
+phpunit.xml
+.phpunit.result.cache
+
+# Environment and Config
+.env
+.env.local
+.env.production
+config.local.php
+
+# Temporary and Cache Files
+.tmp/
+temp/
+cache/
+*.cache

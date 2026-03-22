@@ -62,7 +62,7 @@ $slider_id = 'carousel-slider-' . $this->get_id();
                                     </a>
 
                                 <?php endif; ?>
-                                </footer>
+                            </div>
                         </section>
                     </article>
                 </article>
