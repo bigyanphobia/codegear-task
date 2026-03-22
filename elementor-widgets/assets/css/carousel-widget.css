@@ -1,0 +1,281 @@
+/* barlow-regular - weight 400 */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../../fonts/barlow-v13-latin-regular.woff2") format("woff2");
+}
+
+/* barlow-500 - weight 500 */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../../fonts/barlow-v13-latin-500.woff2") format("woff2");
+}
+
+/* barlow-600 - weight 600 */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../../fonts/barlow-v13-latin-600.woff2") format("woff2");
+}
+
+*,
+body {
+  font-family:
+    "Barlow", Arial, sans-serif; 
+  -webkit-font-smoothing: antialiased;
+}  
+
+:root {
+  /* colors */
+  --pure-white: #ffffff;
+  --section-bg-color: #f5efe0;
+  --card1-bg-color: #dcefff;
+  --card2-bg-color: #feffdc;
+  --card3-bg-color: #ecdcff;
+  --card4-bg-color: #ffdcdd;
+  --card-text-color: #414141;
+  --section-heading-color: #000000;
+  /*Typography */
+  --section-heading-size: 2rem;
+  --card-title-price-size: 1.125rem;
+  --card-description-size: 1rem;
+  --section-description-size: 0.875rem;
+  --card-unit-size: 0.75rem;
+  /*Spacing*/
+  --card-spacing: 20px;
+  --text-spacing: 30px;
+  --container-column-gap: 50px;
+  --slider-gap: 75px;
+  /* Border Radius*/
+  --tag-border-radius: 40px;
+  /* Arrows svg */
+  --arrow-left: url("/wp-content/uploads/2026/03/arrow-left.svg");
+  --arrow-right: url("/wp-content/uploads/2026/03/arrow-right.svg");
+}
+
+.slick-track {
+  display: flex;
+  gap: var(--card-spacing);
+  margin: 0 0 0 -20px; /* Adjust for the gap in the begining of slider */
+}
+@media screen and (max-width: 600px) {
+  .slick-track {
+    gap: 0;
+    margin: 0 0 0 0;
+  }
+}
+.carousel-card {
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.carousel-card__title {
+  color: var(--card-text-color);
+  font-size: var(--card-title-price-size);
+  font-weight: 600;
+  flex-grow: 1;
+}
+
+.carousel-card__description {
+  color: var(--card-text-color);
+  font-size: var(--card-description-size);
+  text-align: left;
+  font-weight: 400;
+}
+
+/*customized slick buttons*/
+.slick-prev,
+.slick-next {
+  position: absolute;
+  z-index: 1000; 
+  top: -9%;
+  cursor: pointer;
+  padding: 5 rem;
+  background-color: transparent !important;
+  color: transparent !important; 
+  display: block;
+  font-size: 0; 
+  font-weight: normal;
+  text-align: left;
+  user-select: auto;
+  border: none !important;
+  border-radius: 0;
+  padding: 20;
+  transition: none;
+  white-space: normal;
+}
+
+.slick-prev {
+   right: '120px';
+   left: 'auto';
+}
+
+button.slick-next.slick-arrow{
+  width: 40px;
+  height: 40px !important;
+  right: 180px;
+}
+button.slick-prev.slick-arrow{
+  width: 40px;
+  height: 40px;
+  right: 230px;
+  left: auto; 
+}
+button.slick-next.slick-arrow::before {
+  display: none !important;
+}
+button.slick-prev.slick-arrow::before {
+  display: none !important;
+}
+/* Slick Arrow Styles */
+.carousel .slick-prev {
+  background-image: var(--arrow-left);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.carousel .slick-next {
+  background-image: var(--arrow-right);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.carousel-card__content {
+  padding: var(--card-spacing);
+}
+
+.slick-slide:nth-child(5n+1) .carousel-card__content { background-color: var(--card1-bg-color); }
+.slick-slide:nth-child(5n+2) .carousel-card__content { background-color: var(--card2-bg-color); }
+.slick-slide:nth-child(5n+3) .carousel-card__content { background-color: var(--card3-bg-color); }
+.slick-slide:nth-child(5n+4) .carousel-card__content { background-color: var(--card4-bg-color); }
+.slick-slide:nth-child(5n+5) .carousel-card__content { background-color: var(--card4-bg-color); }
+
+.carousel-card__section-title {
+  justify-items: start;
+  gap: var(--card-spacing);
+}
+
+.carousel-container {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  gap: var(--container-column-gap);
+}
+
+.carousel-container__left {
+  flex: 0 0 35%;
+  content: center;
+}
+
+.carousel-container__main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-container__right {
+  flex: 0 0 65%;
+  gap: var(--text-spacing);
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .carousel-container {
+    flex-direction: column;
+  }
+  .carousel-container__left,
+  .carousel-container__right {
+    width: 100%;
+  }
+}
+
+.top-left {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+}
+.carousel-section__heading {
+  color: var(--section-heading-color);
+  font-size: var(--section-heading-size);
+  padding-bottom: var(--text-spacing);
+}
+@media screen and (max-width: 1024px) {
+  .carousel-section__heading {
+    padding-bottom: 60px;
+  }
+}
+
+.carousel-card__tag {
+  position: absolute;
+  font-weight: 600;
+  background-color: var(--pure-white);
+  color: var(--card-text-color);
+  margin: 20px 10px;
+  padding: 12px 30px;
+  font-size: var(--section-description-size);
+  border-radius: var(--tag-border-radius);
+}
+@media (max-width: 1440px) {
+  .carousel-card__tag {
+    padding: 6px 14px;
+  }
+}
+.carousel-card__meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.carousel-card__price {
+  color: var(--card-text-color);
+  font-size: var(--card-title-price-size);
+  font-weight: 600;
+}
+.carousel-card__unit {
+  color: var(--card-text-color);
+  font-size: var(--card-unit-size);
+  font-weight: 600;
+}
+@media screen and (min-width: 769px) {
+  .elementor-13 .elementor-element.elementor-element-35795dc {
+    padding-right: 0px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .elementor-13 .elementor-element.elementor-element-35795dc {
+    padding: 20px;
+  }
+}
+.carousel-section__description {
+  font-size: var(--section-description-size);
+  color: var(--card-text-color);
+  width: 45%;
+  padding-top: var(--card-spacing);
+}
+
+@media (max-width: 1024px) {
+  .carousel-section__description {
+    width: 80%;
+  }
+}
